@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Website tính học lực THPT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffe6f0;
+      --card: #ffffff;
+      --accent: #ff8fb1;
+      --accent-strong: #ff5c8a;
+      --text: #222;
+      --muted: #666;
+      --success: #d4edda;
+      --warning: #fff3cd;
+      --danger: #f8d7da;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffd6e8);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    p.lead {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    button, input, select {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      color: white;
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-soft {
+      background: #fff0f6;
+      border: 1px solid #f5c2d7;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .subjects {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .subrow {
+      display: grid;
+      grid-template-columns: 200px repeat(4, 1fr) 100px 70px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff, #fff4f9);
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .subrow.header {
+      font-weight: 600;
+      background: #fff0f6;
+    }
+
+    .subrow input[type=number] {
+      width: 100%;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .result-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff, #fff0f6);
+    }
+
+    .avg-num {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--accent-strong);
+    }
+
+    .grade {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .detail-list {
+      max-height: 260px;
+      overflow-y: auto;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">THPT</div>
+      <div>
+        <h1>Website tính học lực học sinh THPT</h1>
+        <p class="lead">Xếp loại học lực theo quy định Bộ GD&ĐT (Giỏi, Khá, Trung bình, Yếu). Giao diện hồng pastel, dễ nhập liệu.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="btn-accent" id="addSubject">+ Thêm môn</button>
+      <button class="btn-soft" id="fillSample">Điền ví dụ</button>
+      <button class="btn-soft" id="resetAll">Reset</button>
+      <button class="btn-accent" id="calculate">Tính học lực</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="subrow header">
+          <div>Môn học</div>
+          <div>K1 GK</div>
+          <div>K1 CK</div>
+          <div>K2 GK</div>
+          <div>K2 CK</div>
+          <div>Đánh giá</div>
+          <div></div>
+        </div>
+        <div class="subjects" id="subjects"></div>
+      </div>
+
+      <aside>
+        <div class="card result-card" id="resultCard">
+          <div class="avg-num" id="overallAvg">—</div>
+          <div class="grade" id="overallGrade">Chưa có kết quả</div>
+          <div class="small">Quy tắc xếp loại:</div>
+          <ul class="small" style="margin:6px 0 0 18px;padding:0;color:var(--muted)">
+            <li>Giỏi: TB ≥ 8.0 và không có môn &lt; 6.5</li>
+            <li>Khá: TB ≥ 6.5 và không có môn &lt; 5.0</li>
+            <li>Trung bình: TB ≥ 5.0 và không có môn &lt; 3.5</li>
+            <li>Yếu: Các trường hợp còn lại</li>
+          </ul>
+          <div class="detail-list" id="detailList"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Dữ liệu tính toán theo hướng dẫn xếp loại học lực THPT của Bộ GD&ĐT.</footer>
+  </div>
+
+  <script>
+    const subjectsEl = document.getElementById('subjects');
+    const addSubjectBtn = document.getElementById('addSubject');
+    const fillSampleBtn = document.getElementById('fillSample');
+    const resetAllBtn = document.getElementById('resetAll');
+    const calculateBtn = document.getElementById('calculate');
+    const overallAvgEl = document.getElementById('overallAvg');
+    const overallGradeEl = document.getElementById('overallGrade');
+    const detailListEl = document.getElementById('detailList');
+
+    const WEIGHT_GK = 0.3;
+    const WEIGHT_CK = 0.7;
+
+    function createRow(name = '') {
+      const row = document.createElement('div');
+      row.className = 'subrow';
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.placeholder = 'Tên môn';
+      nameInput.value = name;
+
+      const k1g = document.createElement('input'); k1g.type = 'number'; k1g.step = '0.1'; k1g.min = 0; k1g.max = 10;
+      const k1c = document.createElement('input'); k1c.type = 'number'; k1c.step = '0.1'; k1c.min = 0; k1c.max = 10;
+      const k2g = document.createElement('input'); k2g.type = 'number'; k2g.step = '0.1'; k2g.min = 0; k2g.max = 10;
+      const k2c = document.createElement('input'); k2c.type = 'number'; k2c.step = '0.1'; k2c.min = 0; k2c.max = 10;
+
+      const evalSelect = document.createElement('select');
+      const optScore = document.createElement('option'); optScore.value = 'score'; optScore.textContent = 'Tính điểm';
+      const optPass = document.createElement('option'); optPass.value = 'pass'; optPass.textContent = 'Đạt';
+      const optFail = document.createElement('option'); optFail.value = 'fail'; optFail.textContent = 'Chưa đạt';
+      evalSelect.appendChild(optScore);
+      evalSelect.appendChild(optPass);
+      evalSelect.appendChild(optFail);
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Xóa';
+      deleteBtn.className = 'btn-soft';
+      deleteBtn.style.padding = '6px 8px';
+      deleteBtn.addEventListener('click', () => row.remove());
+
+      row.appendChild(nameInput);
+      row.appendChild(k1g);
+      row.appendChild(k1c);
+      row.appendChild(k2g);
+      row.appendChild(k2c);
+      row.appendChild(evalSelect);
+      row.appendChild(deleteBtn);
+
+      subjectsEl.appendChild(row);
+      return row;
+    }
+
+    function fillSample() {
+      subjectsEl.innerHTML = '';
+      const sampleSubjects = ['Toán', 'Ngữ văn', 'Tiếng Anh', 'Vật lý', 'Hóa học', 'Sinh học', 'Lịch sử', 'Địa lý', 'GDCD', 'Tin học', 'Công nghệ', 'Thể dục', 'GD địa phương'];
+      sampleSubjects.forEach((name, i) => {
+        const row = createRow(name);
+        const inputs = row.querySelectorAll('input[type=number]');
+        if (name === 'Thể dục' || name === 'GD địa phương') {
+          const select = row.querySelector('select');
+          select.value = 'pass';
+          inputs.forEach(inp => inp.value = '');
+        } else {
+          inputs[0].value = (6 + i % 5).toFixed(1);
+          inputs[1].value = (6.5 + i % 4).toFixed(1);
+          inputs[2].value = (6.8 + i % 3).toFixed(1);
+          inputs[3].value = (7 + i % 4).toFixed(1);
+        }
+      });
+    }
+
+    function calculate() {
+      const rows = subjectsEl.querySelectorAll('.subrow');
+      const subjectResults = [];
+      let hasFailPassSubject = false;
+
+      rows.forEach(row => {
+        const name = row.querySelector('input[type=text]').value || '—';
+        const nums = row.querySelectorAll('input[type=number]');
+        const evalType = row.querySelector('select').value;
+
+        if (evalType === 'fail') {
+          hasFailPassSubject = true;
+          subjectResults.push({ name, year: null, type: 'fail' });
+          return;
+        }
+
+        if (evalType === 'pass') {
+          subjectResults.push({ name, year: null, type: 'pass' });
+          return;
+        }
+
+        const k1g = parseFloat(nums[0].value);
+        const k1c = parseFloat(nums[1].value);
+        const k2g = parseFloat(nums[2].value);
+        const k2c = parseFloat(nums[3].value);
+
+        const s1 = (isFinite(k1g) && isFinite(k1c)) ? (WEIGHT_GK * k1g + WEIGHT_CK * k1c)
+                  : (isFinite(k1g) ? k1g : (isFinite(k1c) ? k1c : null));
+        const s2 = (isFinite(k2g) && isFinite(k2c)) ? (WEIGHT_GK * k2g + WEIGHT_CK * k2c)
+                  : (isFinite(k2g) ? k2g : (isFinite(k2c) ? k2c : null));
+
+        let yearAvg = null;
+        if (isFinite(s1) && isFinite(s2)) yearAvg = (s1 + s2) / 2;
+        else if (isFinite(s1)) yearAvg = s1;
+        else if (isFinite(s2)) yearAvg = s2;
+
+        if (isFinite(yearAvg)) {
+          subjectResults.push({ name, year: +yearAvg.toFixed(2), type: 'score' });
+        }
+      });
+
+      const scoredSubjects = subjectResults.filter(s => s.type === 'score');
+      const yearScores = scoredSubjects.map(s => s.year);
+      const overallAvg = yearScores.length ? +(yearScores.reduce((a, b) => a + b, 0) / yearScores.length).toFixed(2) : null;
+
+      let grade = 'Chưa đủ dữ liệu';
+      if (hasFailPassSubject) {
+        grade = 'Học lực: YẾU (có môn Chưa đạt)';
+      } else if (overallAvg !== null) {
+        const minScore = Math.min(...yearScores);
+        if (overallAvg >= 8.0 && minScore >= 6.5) grade = 'Học lực: GIỎI';
+        else if (overallAvg >= 6.5 && minScore >= 5.0) grade = 'Học lực: KHÁ';
+        else if (overallAvg >= 5.0 && minScore >= 3.5) grade = 'Học lực: TRUNG BÌNH';
+        else grade = 'Học lực: YẾU';
+      }
+
+      overallAvgEl.textContent = overallAvg === null ? '—' : overallAvg.toFixed(2);
+      overallGradeEl.textContent = grade;
+
+      detailListEl.innerHTML = '';
+      subjectResults.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'small';
+        if (s.type === 'score') {
+          div.textContent = `${s.name}: Cả năm = ${s.year}`;
+        } else if (s.type === 'pass') {
+          div.textContent = `${s.name}: Đạt`;
+        } else if (s.type === 'fail') {
+          div.textContent = `${s.name}: Chưa đạt`;
+        }
+        detailListEl.appendChild(div);
+      });
+    }
+
+    addSubjectBtn.addEventListener('click', () => createRow());
+    fillSampleBtn.addEventListener('click', fillSample);
+    resetAllBtn.addEventListener('click', () => {
+      subjectsEl.innerHTML = '';
+      overallAvgEl.textContent = '—';
+      overallGradeEl.textContent = 'Chưa có kết quả';
+      detailListEl.innerHTML = '';
+    });
+    calculateBtn.addEventListener('click', calculate);
+
+    // Init with some rows
+    fillSample();
+  </script>
+</body>
+</html>
